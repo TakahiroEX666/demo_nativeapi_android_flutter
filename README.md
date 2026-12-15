@@ -57,9 +57,11 @@ android/
 
 ## 3. Build APK ผ่าน GitHub Actions
 
-1. push โค้ดขึ้น GitHub (branch `main` หรือ `master`) หรือกด **Run workflow** (workflow_dispatch)
-2. ไปที่แท็บ **Actions** → workflow **Build Android APK**
-3. เมื่อเสร็จ ดาวน์โหลดไฟล์ APK ได้จาก **Artifacts**
+workflow นี้ตั้งเป็น **manual run เท่านั้น** (`on: workflow_dispatch`) ไม่ build อัตโนมัติตอน push
+
+1. push โค้ดขึ้น GitHub
+2. ไปที่แท็บ **Actions** → เลือก workflow **Build Android APK** → กด **Run workflow** (เลือก branch แล้วกด Run)
+3. เมื่อเสร็จ ดาวน์โหลดไฟล์ APK ได้จาก **Artifacts** ของ run นั้น
    - `nativeapi-demo-release-apk` → `app-release.apk`
    - `nativeapi-demo-debug-apk` → `app-debug.apk`
 
