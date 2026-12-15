@@ -37,8 +37,7 @@ class AccessibilityPage extends StatelessWidget {
                 const SizedBox(height: 12),
                 InfoRow(
                   label: 'Component',
-                  value: 'com.example.nativeapi_demo/
-.DemoAccessibilityService',
+                  value: 'com.example.nativeapi_demo/\n.DemoAccessibilityService',
                 ),
                 InfoRow(
                   label: 'SDK',
