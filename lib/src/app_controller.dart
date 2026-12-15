@@ -95,34 +95,32 @@ class AppController extends ChangeNotifier {
   void _onNotificationEvent(Map<String, dynamic> event) {
     if (_disposed) return;
     final type = event['type'] as String?;
-    switch (type) {
-      case 'snapshot':
-        final items = toStrMapList(event['notifications'])
-            .map(CapturedNotification.fromMap)
-            .toList()
-            .reversed
-            .toList();
-        _notifications
-          ..clear()
-          ..addAll(items);
-      case 'posted':
-        final raw = event['notification'];
-        if (raw is Map) {
-          final item = CapturedNotification.fromMap(toStrMap(raw));
-          _notifications.removeWhere((n) => n.key == item.key);
-          _notifications.insert(0, item);
-          if (_notifications.length > 200) {
-            _notifications.removeLast();
-          }
+    if (type == 'snapshot') {
+      final items = toStrMapList(event['notifications'])
+          .map(CapturedNotification.fromMap)
+          .toList()
+          .reversed
+          .toList();
+      _notifications
+        ..clear()
+        ..addAll(items);
+    } else if (type == 'posted') {
+      final raw = event['notification'];
+      if (raw is Map) {
+        final item = CapturedNotification.fromMap(toStrMap(raw));
+        _notifications.removeWhere((n) => n.key == item.key);
+        _notifications.insert(0, item);
+        if (_notifications.length > 200) {
+          _notifications.removeLast();
         }
-      case 'removed':
-        final key = event['key'] as String?;
-        if (key != null) {
-          _notifications.removeWhere((n) => n.key == key);
-        }
-      case 'connected':
-      case 'disconnected':
-        unawaited(refreshStatus(silent: true));
+      }
+    } else if (type == 'removed') {
+      final key = event['key'] as String?;
+      if (key != null) {
+        _notifications.removeWhere((n) => n.key == key);
+      }
+    } else if (type == 'connected' || type == 'disconnected') {
+      unawaited(refreshStatus(silent: true));
     }
     notifyListeners();
   }
