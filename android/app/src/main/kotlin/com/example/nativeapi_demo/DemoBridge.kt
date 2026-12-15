@@ -21,9 +21,6 @@ object DemoBridge {
     @Volatile
     private var notificationSink: EventChannel.EventSink? = null
 
-    @Volatile
-    private var listenerConnected: Boolean = false
-
     fun setLocationSink(sink: EventChannel.EventSink?) {
         locationSink = sink
     }
