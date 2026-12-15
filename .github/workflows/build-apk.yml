@@ -1,9 +1,7 @@
 name: Build Android APK
 
+# Manual run only: GitHub repo -> Actions tab -> "Build Android APK" -> Run workflow
 on:
-  push:
-    branches: [ main, master ]
-  pull_request:
   workflow_dispatch:
 
 permissions:
