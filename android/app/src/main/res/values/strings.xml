@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NativeAPI Demo</string>
+    <string name="notification_listener_label">NativeAPI Demo – Notification Listener</string>
+    <string name="accessibility_service_label">NativeAPI Demo – Accessibility (stub)</string>
+    <string name="accessibility_service_description">Stub accessibility service used to verify that an AccessibilityService can be enabled on Android 16. It does not read screen content and does not perform any action.</string>
+    <string name="location_service_channel_name">Location tracking</string>
+    <string name="location_service_notification_title">Location tracking is on</string>
+    <string name="location_service_notification_text">Background location is being reported to NativeAPI Demo</string>
+</resources>
