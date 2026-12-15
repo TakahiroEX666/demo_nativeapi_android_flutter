@@ -108,7 +108,7 @@ class _NotificationTile extends StatelessWidget {
     final String body = item.displayText;
     final String initial = item.appLabel.isEmpty
         ? '?'
-        : item.appLabel.characters.first.toUpperCase();
+        : item.appLabel.substring(0, 1).toUpperCase();
 
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
