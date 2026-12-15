@@ -51,8 +51,7 @@ class NotificationsPage extends StatelessWidget {
             const SizedBox(height: 12),
             InfoRow(
               label: 'Component',
-              value: 'com.example.nativeapi_demo/
-.DemoNotificationListenerService',
+              value: 'com.example.nativeapi_demo/\n.DemoNotificationListenerService',
             ),
             InfoRow(label: 'รายการที่จับได้', value: '$count รายการ'),
             const SizedBox(height: 12),
@@ -80,7 +79,7 @@ class NotificationsPage extends StatelessWidget {
             ),
           ],
         ),
-        if (items.isEmpty)
+        if (count == 0)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Center(
