@@ -1,0 +1,18 @@
+name: nativeapi_demo
+description: "Android 16 (API 36) native API test app: background Location, Accessibility Service stub and Notification Listener."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
